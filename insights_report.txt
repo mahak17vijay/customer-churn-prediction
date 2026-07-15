@@ -1,0 +1,38 @@
+CHURN ANALYTICS - INSIGHTS SUMMARY
+===================================
+
+Dataset: 3000 customers (synthetic SaaS product usage data)
+Overall churn rate: 20.1%
+
+KEY FINDINGS
+------------
+1. Churn rate by plan:
+plan_type
+Basic       0.256716
+Standard    0.173004
+Premium     0.125000
+
+2. Engagement is a strong churn signal: customers who churn show
+   consistently lower monthly active days than retained customers.
+
+3. Support ticket volume correlates with churn risk: customers
+   raising more tickets in the last 3 months churn at a higher rate.
+
+4. Top predictive feature (Random Forest): monthly_active_days
+
+MODEL PERFORMANCE
+------------------
+Logistic Regression - Accuracy: 63.6%, ROC-AUC: 0.689
+Random Forest        - Accuracy: 64.8%, ROC-AUC: 0.675
+Random Forest 5-fold CV ROC-AUC: 0.681 (+/- 0.016)
+
+RECOMMENDATIONS
+----------------
+- Prioritize proactive outreach for Basic-plan customers with low
+  engagement and 2+ recent support tickets -- this segment shows the
+  highest churn probability.
+- Investigate root causes behind support tickets for low-engagement
+  users; ticket volume is a leading indicator of churn risk.
+- Consider an early-warning score (using the model's churn probability
+  output) to flag at-risk accounts for the customer success team
+  before they churn.
